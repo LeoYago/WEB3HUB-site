@@ -1184,7 +1184,6 @@ svg{display:block}
 /* per-section accent (tonal blue family — distinct yet coherent) */
 .res-cat[data-cat="articles"]{--acc:var(--blue)}
 .res-cat[data-cat="reports"]{--acc:var(--blue-mid)}
-.res-cat[data-cat="newsletters"]{--acc:var(--blue)}
 .res-cat[data-cat="publications"]{--acc:var(--blue-mid)}
 /* section header — clean editorial divider, accent marks the section start */
 .res-cat__head{position:relative;display:grid;grid-template-columns:1fr auto;gap:clamp(20px,3vw,40px);align-items:end;padding-top:clamp(18px,2vw,26px);padding-bottom:clamp(20px,2.2vw,26px);margin-bottom:clamp(26px,3vw,38px);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
@@ -1248,6 +1247,10 @@ svg{display:block}
 .rc-act{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
 .rc-act svg{width:15px;height:9px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;transition:transform .25s}
 .res-card:hover .rc-act svg,.res-card:focus-within .rc-act svg{transform:translateX(4px)}
+/* placeholder report cards: title only, no link yet */
+.res-card.is-placeholder:hover{background:transparent}
+.res-card.is-placeholder:hover::before{transform:scaleY(0)}
+.res-card.is-placeholder:hover .rc-title{color:var(--text)}
 .res-empty{padding:26px 10px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--text-subtle)}
 /* end-of-section rail: hairline that runs into the Discover more button */
 .res-cat__foot{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
@@ -3256,7 +3259,7 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
         <span class="tag fade-up"><span class="dot"></span>Resources</span>
         <h2 class="h-xl fade-up delay-1" id="resources-title" style="margin-top:20px">Research, analysis<br/><span class="accent">&amp; publications.</span></h2>
       </div>
-      <p class="lede fade-up delay-2">Explore <b style="color:var(--blue)">articles, reports, newsletters and academic publications</b> from the Observatory and the Applied Research Hub at the Politecnico di Milano: the knowledge that informs the blockchain and Web3 debate.</p>
+      <p class="lede fade-up delay-2">Explore <b style="color:var(--blue)">insights, reports and academic publications</b> from the Observatory and the Applied Research Hub at the Politecnico di Milano: the knowledge that informs the blockchain and Web3 debate.</p>
     </div>
 
     <!-- ── STICKY CATEGORY NAVIGATION ── client-side filter + anchor jump -->
@@ -3264,25 +3267,24 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
       <div class="res-seg" role="group" aria-label="Filter resources by category">
         <span class="res-seg__label">Browse</span>
         <button type="button" class="res-seg__btn" data-cat="all" aria-pressed="true">All</button>
-        <button type="button" class="res-seg__btn" data-cat="articles" aria-pressed="false">Articles <span class="n" data-count="articles">0</span></button>
+        <button type="button" class="res-seg__btn" data-cat="articles" aria-pressed="false">Insights <span class="n" data-count="articles">0</span></button>
         <button type="button" class="res-seg__btn" data-cat="reports" aria-pressed="false">Reports <span class="n" data-count="reports">0</span></button>
-        <button type="button" class="res-seg__btn" data-cat="newsletters" aria-pressed="false">Newsletters <span class="n" data-count="newsletters">0</span></button>
         <button type="button" class="res-seg__btn" data-cat="publications" aria-pressed="false">Publications <span class="n" data-count="publications">0</span></button>
       </div>
     </nav>
 
-    <!-- ── A · ARTICLES ── -->
+    <!-- ── A · INSIGHTS ── -->
     <section class="res-cat" id="cat-articles" data-cat="articles" aria-labelledby="cat-articles-title">
       <header class="res-cat__head fade-up">
         <div class="res-cat__lead">
-          <span class="res-cat__kicker">Articles</span>
+          <span class="res-cat__kicker">Insights</span>
           <h3 class="h-lg" id="cat-articles-title">Insights &amp; commentary</h3>
           <p class="res-cat__desc">Editorial articles, news analysis and curated digests that interpret the signals moving the Web3 landscape: read in minutes, useful all week.</p>
         </div>
         <div class="res-cat__aside">
           <p class="res-cat__count"><b data-count="articles">0</b>resources</p>
           <button class="res-toggle" type="button" aria-expanded="false" aria-controls="grid-articles">
-            <span class="rt-label"><span class="rt-show">View articles</span><span class="rt-hide">Hide list</span></span>
+            <span class="rt-label"><span class="rt-show">View insights</span><span class="rt-hide">Hide list</span></span>
             <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 16 16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,6 8,11 13,6"/></svg></span>
           </button>
         </div>
@@ -3292,7 +3294,7 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
       </div>
       <div class="res-cat__foot fade-up">
         <span class="rule"></span>
-        <a class="btn res-more" href="https://www.osservatori.net/blockchain-web3/" target="_blank" rel="noopener" aria-label="Discover more articles on Osservatori.net">Discover more <span class="arrow"><svg viewBox="0 0 18 9"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg></span></a>
+        <a class="btn res-more" href="https://www.osservatori.net/blockchain-web3/" target="_blank" rel="noopener" aria-label="Discover more insights on Osservatori.net">Discover more <span class="arrow"><svg viewBox="0 0 18 9"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg></span></a>
       </div>
     </section>
 
@@ -3302,7 +3304,7 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
         <div class="res-cat__lead">
           <span class="res-cat__kicker">Reports</span>
           <h3 class="h-lg" id="cat-reports-title">Research &amp; data</h3>
-          <p class="res-cat__desc">Structured, in-depth research outputs (thematic reports and raw datasets) produced by Observatory researchers for partners and sponsors.</p>
+          <p class="res-cat__desc">Structured, in-depth research outputs produced by Blockchain &amp; Web3 Observatory researchers.</p>
         </div>
         <div class="res-cat__aside">
           <p class="res-cat__count"><b data-count="reports">0</b>resources</p>
@@ -3322,32 +3324,7 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
     </section>
 
 
-    <!-- ── C · NEWSLETTERS ── -->
-    <section class="res-cat" id="cat-newsletters" data-cat="newsletters" aria-labelledby="cat-newsletters-title">
-      <header class="res-cat__head fade-up">
-        <div class="res-cat__lead">
-          <span class="res-cat__kicker">Newsletters</span>
-          <h3 class="h-lg" id="cat-newsletters-title">Recurring intelligence</h3>
-          <p class="res-cat__desc">The recurring dispatches of the Observatory: a weekly curation of what moved the ecosystem, and a monthly deep dive into the research and the market figures behind it.</p>
-        </div>
-        <div class="res-cat__aside">
-          <p class="res-cat__count"><b data-count="newsletters">0</b>resources</p>
-          <button class="res-toggle" type="button" aria-expanded="false" aria-controls="grid-newsletters">
-            <span class="rt-label"><span class="rt-show">View newsletters</span><span class="rt-hide">Hide list</span></span>
-            <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 16 16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,6 8,11 13,6"/></svg></span>
-          </button>
-        </div>
-      </header>
-      <div class="res-collapse" id="grid-newsletters">
-        <div class="res-grid" data-grid="newsletters"></div>
-      </div>
-      <div class="res-cat__foot fade-up">
-        <span class="rule"></span>
-        <a class="btn res-more" href="https://www.osservatori.net/blockchain-web3/" target="_blank" rel="noopener" aria-label="Discover more newsletters on Osservatori.net">Discover more <span class="arrow"><svg viewBox="0 0 18 9"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg></span></a>
-      </div>
-    </section>
-
-    <!-- ── D · ACADEMIC PUBLICATIONS ── -->
+    <!-- ── C · ACADEMIC PUBLICATIONS ── -->
     <section class="res-cat" id="cat-publications" data-cat="publications" aria-labelledby="cat-publications-title">
       <header class="res-cat__head fade-up">
         <div class="res-cat__lead">
@@ -4392,47 +4369,36 @@ if('requestIdleCallback' in window){
      excerpt:'A research-driven read on the structural shifts defining the year ahead, from real-world asset tokenization to the institutionalisation of digital finance.',
      access:{label:'Open access',kind:'open'},date:'Insight',tags:['Trends','Analysis'],
      action:{type:'link',label:'Read',href:'https://www.osservatori.net/webinar/blockchain-web3/blockchain-web3-principali-trend-business-nel-mondo/'}},
-    {cat:'articles',chip:'Sessions & Media',title:'Webinar &amp; Workshop recordings',
-     excerpt:'Recordings, presentations and materials from Observatory events: the annual international conference, closed-door workshops and webinars with <strong>500+ participants/year</strong>.',
-     access:{label:'Osservatori.net',kind:'osn'},date:'On demand',tags:['Video','Events'],
-     action:{type:'link',label:'View',href:'https://www.osservatori.net/webinar/?osservatori=1170&events=ondemand&view=cards'}},
     {cat:'articles',chip:'Commentary',title:'Tokenization of financial Instruments in Europe',
      excerpt:'A research session on the tokenization of financial instruments across European markets, covering the regulatory framework, market infrastructure and the outlook for institutional adoption.',
      access:{label:'Open access',kind:'open'},date:'Insight',tags:['Tokenization','Finance','Europe'],
      action:{type:'link',label:'Read',href:'https://www.osservatori.net/webinar/blockchain-web3/tokenizzazione-strumenti-finanziari-europa/'}},
 
-    /* ───────── NEWSLETTERS ───────── */
-    {cat:'newsletters',featured:true,chip:'Monthly',title:'Blockchain Monthly Overview',
-     excerpt:'The monthly deep dive from the WEB3HUB researchers: curated insights, research highlights, in-depth analyses and the market figures shaping the Web3 landscape. Free subscription.',
-     access:{label:'Open access',kind:'open'},date:'Monthly',tags:['Newsletter','Market data','Analysis'],
-     action:{type:'link',label:'Subscribe',href:'https://forms.office.com/pages/responsepage.aspx?id=K3EXCvNtXUKAjjCd8ope66FKAF0nOyNGsrfXuK9y9r9UQTdWSkEwNDgxTjNHS00xQ1lST1ExS0FFSy4u'}},
-    {cat:'newsletters',chip:'News Digest',title:'Weekly News Digest',
-     excerpt:'A weekly curation of the most important national and international news in blockchain and Web3, delivered to the community. Supporters can also submit news, content and events for inclusion.',
-     access:{label:'Community',kind:'community'},date:'Weekly',tags:['Curation','Web3','News'],
-     action:{type:'request',label:'Request access'}},
-
     /* ───────── REPORTS ───────── */
-    {cat:'reports',featured:true,chip:'Research Reports',title:'In-depth Research Reports',
-     excerpt:'<strong>4 to 5 thematic reports</strong> published annually, each focusing on a specific blockchain or Web3 research area. Observatory supporters access all reports free of charge via Osservatori.net.',
-     access:{label:'Osservatori.net',kind:'osn'},date:'4–5 / year',tags:['Report','Research','Thematic'],
-     action:{type:'link',label:'View',href:'https://www.osservatori.net/report/?osservatori=1170&view=cards'}},
-    {cat:'reports',chip:'Research Report',title:'Beyond Fragmentation: Solutions and approaches for stablecoins and EMTs',
-     excerpt:'An in-depth report mapping the fragmentation of the stablecoin and e-money token (EMT) market, and the technical, regulatory and market approaches emerging to address it.',
-     access:{label:'Open access',kind:'open'},date:'Report',tags:['Stablecoins','EMTs','Markets'],
-     action:{type:'link',label:'Read',href:'https://www.osservatori.net/report/blockchain-web3/frammentazione-soluzioni-approcci-mercato-stablecoin-emt/'}},
     {cat:'reports',chip:'Research Report',title:'Crypto consumers in Europe (2025): Crypto-assets, stablecoins, investment behavior and Web3 engagement',
      excerpt:'A 2025 study profiling European crypto consumers: their use of crypto-assets and stablecoins, investment behaviour and engagement with the Web3 ecosystem.',
-     access:{label:'Open access',kind:'open'},date:'2025',tags:['Crypto','Consumers','Europe'],
-     action:{type:'link',label:'Read',href:'https://www.osservatori.net/report/blockchain-web3/crypto-consumers-europe-2025-crypto-assets-stablecoins-investment-behavior-web3-engagement/'}},
-    {cat:'reports',chip:'Datasets',title:'Raw Research Data',
-     excerpt:'Direct access to raw datasets generated by the Observatory, including <strong>1,000+ blockchain projects and startups</strong> mapped globally, for bespoke internal analysis.',
-     access:{label:'Partner',kind:'partner'},date:'Dataset',tags:['Data','Startups','Mapping'],
-     action:{type:'request',label:'Request access'}}
+     access:{label:'Request access',kind:'req'},date:'2025',tags:['Crypto','Consumers','Europe'],
+     action:{type:'request',label:'Contact the team'}},
+    /* Report placeholders (titles from eng.osservatori.net, links to be added) */
+    {cat:'reports',placeholder:true,chip:'Research Report',title:'Beyond fragmentation: solutions and approaches for stablecoins and EMT market',date:'2026'},
+    {cat:'reports',placeholder:true,chip:'Research Report',title:'The future scenarios of Web3',date:'2025'},
+    {cat:'reports',placeholder:true,chip:'Research Report',title:'DAO for transparency in fund management',date:'2025'},
+    {cat:'reports',placeholder:true,chip:'Research Report',title:'Blockchain for Business projects: challenges and solutions',date:'2023'},
+    {cat:'reports',placeholder:true,chip:'Research Report',title:'CBDCs: development and future scenarios',date:'2023'}
   ];
 
   const ARROW='<svg viewBox="0 0 18 9" aria-hidden="true"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg>';
 
   function cardHTML(r){
+    if(r.placeholder) return `<article class="res-card is-placeholder">
+      <div class="rc-meta">
+        <span class="rc-chip">${r.chip}</span>
+        <span class="rc-date">${r.date}</span>
+      </div>
+      <div class="rc-main">
+        <h4 class="rc-title">${r.title}</h4>
+      </div>
+    </article>`;
     const tags=(r.tags||[]).map(t=>`<span class="rc-tag">${t}</span>`).join('');
     const link = r.action.type==='request'
       ? `<button type="button" class="rc-link" data-action="request">${r.action.label}: ${r.title}</button>`
@@ -4459,7 +4425,6 @@ if('requestIdleCallback' in window){
   const CATS=[
     {id:'articles'},
     {id:'reports'},
-    {id:'newsletters'},
     /* shell until the publication list arrives (Wave 7 · RE5) */
     {id:'publications',empty:'The publication list is being compiled. It will be published here shortly.'}
   ];
