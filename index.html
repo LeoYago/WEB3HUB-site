@@ -1247,10 +1247,6 @@ svg{display:block}
 .rc-act{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
 .rc-act svg{width:15px;height:9px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:square;transition:transform .25s}
 .res-card:hover .rc-act svg,.res-card:focus-within .rc-act svg{transform:translateX(4px)}
-/* placeholder report cards: title only, no link yet */
-.res-card.is-placeholder:hover{background:transparent}
-.res-card.is-placeholder:hover::before{transform:scaleY(0)}
-.res-card.is-placeholder:hover .rc-title{color:var(--text)}
 .res-empty{padding:26px 10px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--text-subtle)}
 /* end-of-section rail: hairline that runs into the Discover more button */
 .res-cat__foot{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
@@ -4385,28 +4381,33 @@ if('requestIdleCallback' in window){
     /* ───────── REPORTS ───────── */
     {cat:'reports',chip:'Research Report',title:'Crypto consumers in Europe (2025): Crypto-assets, stablecoins, investment behavior and Web3 engagement',
      excerpt:'A 2025 study profiling European crypto consumers: their use of crypto-assets and stablecoins, investment behaviour and engagement with the Web3 ecosystem.',
-     access:{label:'Request access',kind:'req'},date:'2025',tags:['Crypto','Consumers','Europe'],
-     action:{type:'request',label:'Contact the team'}},
-    /* Report placeholders (titles from eng.osservatori.net, links to be added) */
-    {cat:'reports',placeholder:true,chip:'Research Report',title:'Beyond fragmentation: solutions and approaches for stablecoins and EMT market',date:'2026'},
-    {cat:'reports',placeholder:true,chip:'Research Report',title:'The future scenarios of Web3',date:'2025'},
-    {cat:'reports',placeholder:true,chip:'Research Report',title:'DAO for transparency in fund management',date:'2025'},
-    {cat:'reports',placeholder:true,chip:'Research Report',title:'Blockchain for Business projects: challenges and solutions',date:'2023'},
-    {cat:'reports',placeholder:true,chip:'Research Report',title:'CBDCs: development and future scenarios',date:'2023'}
+     date:'2025',tags:['Crypto','Consumers','Europe'],
+     action:{type:'request',label:'Request access'}},
+    {cat:'reports',chip:'Research Report',title:'Beyond fragmentation: solutions and approaches for stablecoins and EMT market',
+     excerpt:'Developed in ongoing dialogue with Milano Hub – Bank of Italy (Third Call for Proposals), the research starts from the fragmentation of the European stablecoin market, heightened by MiCAR, along two lines: issuance and acceptance.',
+     date:'2026',tags:['Stablecoins','EMTs','MiCAR'],
+     action:{type:'request',label:'Request access'}},
+    {cat:'reports',chip:'Research Report',title:'The future scenarios of Web3',
+     excerpt:'A collaboration with the Center for Digital Envisioning: 13 megatrends and 6 evolutionary scenarios outlining blockchain’s long-term trajectories and its strategic implications over the next 5–10 years.',
+     date:'2025',tags:['Web3','Megatrends','Scenarios'],
+     action:{type:'request',label:'Request access'}},
+    {cat:'reports',chip:'Research Report',title:'DAO for transparency in fund management',
+     excerpt:'Three technical configurations for a blockchain-based fund management company – Light, Intermediate and Complete – from the closest to the traditional model to a fully DAO-based one, with benefits and critical issues for investors, managers and regulators.',
+     date:'2025',tags:['DAO','Asset management','Governance'],
+     action:{type:'request',label:'Request access'}},
+    {cat:'reports',chip:'Research Report',title:'Blockchain for Business projects: challenges and solutions',
+     excerpt:'A guide to anticipating the challenges of Blockchain for Business projects: common obstacles, technical, managerial and strategic solutions, and innovative approaches from the Internet of Value and the Decentralized Web.',
+     date:'2023',tags:['Enterprise','Blockchain','Strategy'],
+     action:{type:'request',label:'Request access'}},
+    {cat:'reports',chip:'Research Report',title:'CBDCs: development and future scenarios',
+     excerpt:'An analysis of the main public Central Bank Digital Currency initiatives worldwide, their design choices, and the scenarios that could emerge from competition between CBDCs and stablecoins.',
+     date:'2023',tags:['CBDCs','Stablecoins','Payments'],
+     action:{type:'request',label:'Request access'}}
   ];
 
   const ARROW='<svg viewBox="0 0 18 9" aria-hidden="true"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg>';
 
   function cardHTML(r){
-    if(r.placeholder) return `<article class="res-card is-placeholder">
-      <div class="rc-meta">
-        <span class="rc-chip">${r.chip}</span>
-        <span class="rc-date">${r.date}</span>
-      </div>
-      <div class="rc-main">
-        <h4 class="rc-title">${r.title}</h4>
-      </div>
-    </article>`;
     const tags=(r.tags||[]).map(t=>`<span class="rc-tag">${t}</span>`).join('');
     const link = r.action.type==='request'
       ? `<button type="button" class="rc-link" data-action="request">${r.action.label}: ${r.title}</button>`
@@ -4423,7 +4424,7 @@ if('requestIdleCallback' in window){
         ${tags?`<div class="rc-tags">${tags}</div>`:''}
       </div>
       <div class="rc-end">
-        <span class="rc-access is-${r.access.kind}">${r.access.label}</span>
+        ${r.access?`<span class="rc-access is-${r.access.kind}">${r.access.label}</span>`:''}
         <span class="rc-act">${r.action.label} ${ARROW}</span>
       </div>
     </article>`;
