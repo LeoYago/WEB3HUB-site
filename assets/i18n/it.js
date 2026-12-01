@@ -341,7 +341,7 @@ text:{
  "Director · Research": "Direttore · Ricerca",
  "Director · Projects": "Direttore · Progetti",
  "Researcher": "Ricercatore",
- "Researcher · Project Lead": "Ricercatore · Project Lead",
+ "Research & Projects": "Ricerca e Progetti",
  "Project Lead": "Project Lead",
  "Analyst": "Analista",
  "WEB3HUB maintains direct relationships with the leading Italian and European regulatory and institutional bodies, ensuring research remains grounded in the real policy landscape.": "WEB3HUB intrattiene relazioni dirette con le principali autorità di regolamentazione e istituzioni italiane ed europee, per mantenere la ricerca ancorata al reale contesto normativo e di policy.",
