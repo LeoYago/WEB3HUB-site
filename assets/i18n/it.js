@@ -102,6 +102,8 @@ html:{
  "Digital Innovation Observatories<br>School of Management<br>DIG · Dept. of Management, Economics and Industrial Engineering<br>DEIB · Dept. of Electronics, Information &amp; Bioengineering": "Osservatori Digital Innovation<br>School of Management<br>DIG · Dipartimento di Ingegneria Gestionale<br>DEIB · Dipartimento di Elettronica, Informazione e Bioingegneria"
 },
 text:{
+ "Read more": "Leggi tutto",
+ "Show less": "Mostra meno",
  "Research": "Ricerca",
  "Projects": "Progetti",
  "Partners": "Partner",

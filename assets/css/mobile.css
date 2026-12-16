@@ -1,0 +1,360 @@
+/* ════════════════════════════════════════════════════════════════
+   MOBILE LAYER — phones only (≤680px), loaded after premium.css.
+   Desktop and tablet are untouched. Principles:
+   · one edge: every block starts on the same 20px gutter
+   · one rhythm: sections breathe 72–88px, blocks 40–56px, never more
+   · fewer things at once: decorative duplicates and repeated figures are
+     hidden, long copy is clamped behind a "Read more", grids go 2-up
+   ════════════════════════════════════════════════════════════════ */
+
+@media (max-width:680px){
+
+  /* ── 0 · RHYTHM ─────────────────────────────────────────────── */
+  :root{--gutter:20px}
+  .section{padding:72px 0}
+  #research,#projects,#partner,#events,#team,#resources{padding:104px 0 80px}
+  .research-intro,.proj-intro,.partner-intro,.events-intro,.team-intro,.resources-intro{margin-bottom:56px}
+  .h-xl{font-size:clamp(2.3rem,10.4vw,2.75rem);line-height:1.02}
+  .h-lg{font-size:clamp(1.85rem,8.4vw,2.2rem);line-height:1.06}
+  .lede{font-size:1.02rem;line-height:1.62}
+
+  /* ── 1 · HEADER ─────────────────────────────────────────────── */
+  /* brand left, language + menu right: the Contact CTA lives in the menu */
+  .nav-inner{padding:10px 12px 10px var(--gutter)!important;gap:12px!important}
+  .nav-cta{gap:8px!important}
+  .nav-cta > .btn{display:none!important}
+  .nav-brand img.w3{height:13px}
+  .lang-toggle button{min-width:40px!important;padding:6px 9px!important;letter-spacing:.02em!important}
+  .nav-burger{width:44px;height:44px;padding:0;align-items:center;justify-content:center;margin-right:-6px}
+
+  /* menu: a real sheet, not a list floating mid-screen */
+  #mobile-nav{justify-content:flex-start;padding:96px var(--gutter) 40px;gap:0}
+  #mobile-nav .mobile-close{display:none}
+  #mobile-nav a.mobile-link{width:100%;font-size:1.9rem;line-height:1;padding:16px 0;border-bottom:1px solid var(--hair)}
+  #mobile-nav > .btn{margin-top:32px!important;width:100%;justify-content:center;padding:16px 22px}
+
+  /* ── 2 · HERO ───────────────────────────────────────────────── */
+  #hero{min-height:0;padding:96px 0 48px}
+  .hero-title{margin-bottom:20px}
+  .hero-sub{font-size:1.02rem;line-height:1.55}
+  .hb-hub-lbl{font-size:.78rem}
+  .hb-paths{gap:12px}
+  .hb-path{padding:22px 22px 20px;gap:6px}
+  .hb-name{font-size:1.45rem}
+  .hb-desc{font-size:.9rem;line-height:1.5}
+  .hb-enter{margin-top:6px}
+
+  /* key figures: a tidy 2 + 1 board instead of a loose cluster */
+  .hero-metrics{width:100%;margin-top:28px}
+  .hero-metrics-inner{display:grid!important;grid-template-columns:1fr 1fr;row-gap:0!important;width:100%;
+    border-top:1px solid var(--hair-2)!important;border-bottom:1px solid var(--hair-2)!important}
+  .metric{padding:16px 8px!important;gap:6px!important;align-items:center!important;text-align:center;border:0!important}
+  .metric:first-child{order:1}
+  .metric:last-child{order:2;border-left:1px solid var(--hair-2)!important}
+  .metric--rank{order:3;grid-column:1 / -1;border-top:1px solid var(--hair-2)!important}
+  .metric .m-lbl{font-size:.66rem}
+  .metric .m-val{font-size:1.4rem;line-height:1.1;white-space:nowrap}
+  .metric .m-val small{font-size:.6rem;letter-spacing:.06em;margin-left:3px;color:var(--text-subtle)}
+  .metric .m-val sup{font-size:.55em}
+  .metric .m-lbl--logo img{height:13px}
+
+  /* ── 3 · PARTNER MARQUEE ────────────────────────────────────── */
+  /* label on its own line, logos run the full width underneath */
+  .wire{padding:18px 0 14px}
+  .wire-tag{position:static!important;transform:none!important;height:auto!important;display:block;background:none!important;
+    padding:0 var(--gutter)!important;margin-bottom:10px;text-align:left}
+  .wire-tag::after{display:none}
+  .wire-track-outer{padding-left:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .wire::after{display:none}
+  .wire-item{padding:0 16px;height:40px}
+  .wire-item img{height:40px;width:112px}
+
+  /* ── 4 · TWO SOULS ──────────────────────────────────────────── */
+  #identity{padding:80px 0}
+  .identity-head{margin-bottom:36px}
+  .identity-head .lede br{display:none}
+  .identity-link{gap:14px!important}
+  .id-bridge{display:none!important}
+  .soul-panel{padding:26px 22px;gap:20px;border-radius:var(--rad-lg)}
+  .soul-name{font-size:1.85rem}
+  .soul-desc{font-size:.95rem;line-height:1.6}
+  .soul-meta-cell{padding:14px 0 6px}
+  .soul-meta-cell:nth-child(n+3){padding-top:14px}
+  .soul-meta-cell .val{font-size:1.5rem}
+
+  /* long copy is clamped behind a "Read more" (see .m-clamp in mobile.js) */
+  .m-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,5);overflow:hidden}
+  .m-clamp.is-open{display:block;-webkit-line-clamp:unset}
+  .m-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:0;background:none;border:0;cursor:pointer;
+    font-family:var(--display);font-weight:500;font-size:.88rem;color:var(--blue-mid);-webkit-tap-highlight-color:transparent}
+  .m-more::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+    rotate:45deg;translate:0 -2px;transition:rotate var(--t-fast) var(--e-out),translate var(--t-fast) var(--e-out)}
+  .m-more[aria-expanded="true"]::after{rotate:-135deg;translate:0 2px}
+  .footer-dark .m-more,.res-news .m-more{color:#fff}
+
+  /* ── 5 · KEY FIGURES (dark band) ────────────────────────────── */
+  .stats{padding:72px var(--gutter)!important}
+  .stats-head{margin-bottom:36px!important}
+  .stats-head .h-lg{font-size:1.9rem}
+  .stats-grid{grid-template-columns:1fr 1fr!important;column-gap:0!important;row-gap:0!important}
+  .stat-cell{display:flex!important;flex-direction:column;padding:22px 0 24px!important;border-left:0!important;
+    border-top:1px solid rgba(255,255,255,.14)!important;border-bottom:0!important}
+  .stat-cell:nth-child(even){padding-left:18px!important;border-left:1px solid rgba(255,255,255,.14)!important}
+  .stat-cell:nth-child(odd){padding-right:14px!important}
+  .stat-cell .stat-ord{display:none}
+  .stat-cell .stat-num{font-size:clamp(2.6rem,12.5vw,3.3rem)!important;line-height:1}
+  .stat-cell .stat-lbl{margin-top:12px;font-size:.62rem;line-height:1.4;min-height:2.8em}
+  .stat-cell .stat-desc{font-size:.8rem;line-height:1.5;margin-top:8px;flex:1}
+  .stat-cell .stat-bar{margin-top:18px!important;position:relative!important;inset:auto!important;width:100%!important}
+
+  /* ── 6 · HOME · ECOSYSTEM ───────────────────────────────────── */
+  .sec-head{margin-bottom:32px}
+  .sec-head__meta{display:none}
+  .xpl-rack{gap:16px}
+  .xpl-feature{padding:28px 22px;border-radius:var(--rad-lg)}
+  .xpl-feat-h{font-size:1.85rem}
+  .xpl-feat-desc{font-size:.92rem}
+  .xpl-board{margin-top:22px}
+  .xpl-chip{height:52px}
+  .xpl-feat-meta{font-size:.62rem;gap:10px;flex-wrap:wrap;line-height:1.5}
+  .xpl-feat-meta b{font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em;margin-right:2px}
+  .xpl-feat-ctas{flex-direction:column;gap:10px;padding-top:24px}
+  .xpl-feat-ctas .btn{width:100%;justify-content:space-between}
+  .xpl-dir{border-radius:var(--rad-lg)}
+  .xpl-dir-row{padding:18px 18px 18px 20px}
+  .xpl-dir-row::before{display:none}
+  .xpl-dir-arr{width:36px;height:36px}
+
+  /* ── 7 · HOME · EUROPE ──────────────────────────────────────── */
+  .euro-section{padding:72px 0 64px}
+  .euro-section::after{display:none}
+  .euro-head{margin-bottom:24px;gap:24px}
+  .euro-head .meta{display:none}
+  .euro-h{font-size:1.95rem;margin-top:14px}
+  .euro-lede{font-size:.98rem;margin-top:14px}
+  .euro-fp{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2)}
+  .euro-fp-stat{min-width:0!important;padding:14px 0 12px 12px;border-left:1px solid var(--hair)}
+  .euro-fp-stat:first-child{border-left:0;padding-left:0}
+  .euro-fp-stat b{font-size:1.6rem}
+  .euro-fp-stat span{font-size:.52rem;letter-spacing:.08em;line-height:1.35;margin-top:6px}
+  .euro-grid{margin-top:8px;gap:20px}
+  .euro-legend{gap:10px 18px;margin-top:12px}
+  .euro-leg{font-size:.78rem;gap:9px}
+  .euro-card{padding:20px}
+  .euro-card-coord{display:none}
+  .euro-card-city{font-size:1.4rem}
+  .euro-list{max-height:280px}
+  .euro-li{padding:13px 16px}
+
+  /* ── 8 · RESEARCH ───────────────────────────────────────────── */
+  .pillar{padding:22px 0 0!important;min-height:0!important;border-bottom:1px solid var(--hair)!important}
+  .pillar .pil-top{margin-bottom:12px}
+  .pillar .pil-icon{width:38px;height:38px}
+  .pillar .pil-name{font-size:1.35rem}
+  .pillar .pil-desc{font-size:.9rem;line-height:1.55}
+  .pillar .pil-foot{padding-top:14px;padding-bottom:0}
+  .pillar .pil-bar{display:none}
+  .pillar:last-child{border-bottom:0!important}
+  .pillar{padding-bottom:22px!important}
+
+  /* activity figures: a 2-up ledger */
+  .activity-grid{display:grid!important;grid-template-columns:1fr 1fr!important}
+  .activity-tile{padding:20px 0 20px!important;border-bottom:1px solid var(--hair)!important;border-left:0!important}
+  .activity-tile:nth-child(even){padding-left:16px!important;border-left:1px solid var(--hair)!important}
+  .activity-tile:nth-child(odd){padding-right:12px!important}
+  .activity-tile .a-num{font-size:2.3rem!important}
+  .activity-tile .a-name,.activity-tile h4{font-size:.92rem;line-height:1.3}
+  .activity-tile .a-desc{font-size:.78rem;line-height:1.45}
+
+  .bmo-section{padding:56px 0 0}
+  #research .bmo-section{padding-bottom:72px}
+  .bmo-panel{padding:26px 22px;border-radius:var(--rad-lg)}
+  .bmo-copy .meta{display:none}
+  .bmo-h{font-size:1.8rem}
+  .bmo-visual{display:none}
+  .bmo-cta{width:100%;justify-content:space-between}
+
+  /* ── 9 · PROJECTS ───────────────────────────────────────────── */
+  .why-cell{padding:22px 0 24px!important}
+  .why-name{font-size:1.4rem}
+  .why-desc{font-size:.9rem}
+  .why-kicker{margin-top:14px}
+  .svc-row{padding:22px 0!important}
+  .svc-name{font-size:1.4rem}
+  .case-file{padding:24px 0!important}
+  .case-title{font-size:1.2rem}
+  .cases-more-row{margin-top:32px}
+  .cases-more-row .btn{width:100%;justify-content:center}
+
+  /* ── 10 · PARTNER ───────────────────────────────────────────── */
+  .eco-stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:0!important;border-top:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2)}
+  .eco-stat{border-left:1px solid var(--hair)!important;padding:14px 0 12px 14px!important;min-width:0}
+  .eco-stat:first-child{border-left:0!important;padding-left:0!important}
+  .es-num{font-size:1.9rem!important;line-height:1}
+  .es-lbl{font-size:.55rem!important;letter-spacing:.08em!important;line-height:1.35;margin-top:6px}
+  .value-cell{padding:22px 0!important}
+  .tier{padding:24px 22px!important}
+  .tier-name{font-size:1.5rem}
+  .partner-cta{padding:30px 22px!important;border-radius:var(--rad-lg)}
+  .partner-cta .btn{width:100%;justify-content:space-between}
+
+  /* ── 11 · EVENTS ────────────────────────────────────────────── */
+  .events-aside{display:grid!important;grid-template-columns:1fr 1fr!important;margin-bottom:56px}
+  .ea-tile{padding:20px 0!important;border-left:0!important;border-bottom:1px solid var(--hair)!important}
+  .ea-tile:not(.ink):nth-child(odd){padding-left:16px!important;border-left:1px solid var(--hair)!important}
+  .ea-tile:not(.ink):nth-child(even){padding-right:12px!important}
+  .ea-tile.ink{grid-column:1 / -1;margin:0 0 6px!important;padding:24px 22px!important;border-bottom:0!important}
+  .ea-tile .ea-num{font-size:2.3rem!important}
+  .ea-tile.ink .ea-num{font-size:2.8rem!important}
+  .ea-tile .ea-name{font-size:.95rem;line-height:1.3}
+  .ea-tile .ea-desc{font-size:.78rem;line-height:1.45}
+
+  /* timeline: rail and card heads on one consistent grid */
+  .chain-block{grid-template-columns:22px 1fr!important;gap:12px!important}
+  .chain-block .bk-node{width:22px!important;padding-top:22px}
+  .chain::before,.chain-progress{left:11px!important}
+  .chain-block .bk-body{padding:20px 18px!important}
+  .chain-block .bk-head{display:grid!important;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:6px;padding-bottom:12px}
+  .chain-block .bk-num{grid-column:1;grid-row:1}
+  .chain-block .bk-month{grid-column:2;grid-row:1;justify-self:end;text-align:right;font-size:.88rem}
+  .chain-block .bk-type{grid-column:1 / -1;grid-row:2;justify-self:start;margin:0!important}
+  .chain-block .bk-title{font-size:1.25rem;margin-top:14px}
+  .chain-block .bk-desc{font-size:.88rem;line-height:1.55}
+  .chain-block .bk-foot{font-size:.55rem}
+
+  .eco-cta{padding:28px 22px!important;border-radius:var(--rad-lg)}
+  .eco-cta .btn{width:100%;justify-content:space-between}
+  .eco-cta-meta,.eco-cta .ecm{display:none}
+  .eco-orbit{width:100%}
+
+  /* ── 12 · TEAM ──────────────────────────────────────────────── */
+  /* people become compact rows: photo · name & role · action */
+  .team-grid.scientific,.team-grid.directors{display:block!important}
+  .team-grid.scientific .team-node,.team-grid.directors .team-node{
+    display:grid!important;grid-template-columns:56px 1fr auto;grid-template-areas:"av name li" "av role li" "av mail li";
+    column-gap:14px;row-gap:2px;align-items:center;padding:16px 0!important;min-height:0!important;border-right:0!important}
+  .team-grid.scientific .team-node .tn-head,.team-grid.directors .team-node .tn-head{grid-area:av;margin:0!important;padding:0!important;border:0!important}
+  .team-grid.scientific .team-node .tn-avatar,.team-grid.directors .team-node .tn-avatar{width:56px!important;height:56px!important}
+  .team-grid.scientific .tn-name,.team-grid.directors .tn-name{grid-area:name;font-size:1.12rem!important;margin:0!important;align-self:end}
+  .team-grid.scientific .tn-role,.team-grid.directors .tn-role{grid-area:role;margin:0!important;font-size:.58rem}
+  .team-grid.scientific .tn-foot,.team-grid.directors .tn-foot{display:contents!important}
+  .team-grid.directors .tn-email{grid-area:mail;font-size:.74rem!important;margin-top:4px;align-self:start;overflow-wrap:anywhere}
+  .team-grid.scientific .tn-li,.team-grid.directors .tn-li{grid-area:li;align-self:center}
+  .team-grid.scientific .tn-name{align-self:end}
+
+  /* researchers: two columns, LinkedIn tucked next to the role */
+  .team-grid.researchers{display:grid!important;grid-template-columns:1fr 1fr}
+  .team-grid.researchers > .team-node{padding:18px 12px 16px 0!important;min-height:0!important}
+  .team-grid.researchers > .team-node:nth-child(even){padding-left:14px!important;border-left:1px solid var(--hair)!important}
+  .team-grid.researchers .tn-foot{border-top:0!important;padding-top:10px!important;margin-top:0!important}
+  .team-filter{flex-wrap:wrap;row-gap:10px}
+
+  .team-advisory{padding:26px 22px!important;border-radius:var(--rad-lg)}
+
+  /* ── 13 · RESOURCES ─────────────────────────────────────────── */
+  /* the filter becomes one swipeable row instead of a wrapped cloud */
+  .res-nav{margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1);padding:10px 0!important}
+  .res-seg{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;padding:0 var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .res-seg::-webkit-scrollbar{display:none}
+  .res-seg__label{display:none}
+  .res-seg__btn{flex:none;white-space:nowrap;padding:8px 14px}
+  .res-cat__head{padding-top:28px}
+  .res-cat__count b{font-size:2rem}
+  .res-news{padding:28px 22px!important;border-radius:var(--rad-lg)}
+  .res-secondary{padding:26px 22px!important;border-radius:var(--rad-lg)}
+
+  /* ── 14 · FOOTER ────────────────────────────────────────────── */
+  .f-cols{grid-template-columns:1fr 1fr!important;gap:36px 20px!important;padding:56px var(--gutter) 36px!important}
+  .f-col:first-child,.f-col:nth-child(3),.f-col:nth-child(4){grid-column:1 / -1}
+  .f-col:first-child .f-title{display:none}
+  .f-col .f-title{margin-bottom:14px!important;padding-bottom:10px!important}
+  .f-desc{font-size:.9rem;line-height:1.55}
+  .f-col .f-nav{display:grid!important;grid-template-columns:1fr 1fr;gap:12px 20px}
+  .f-col .f-nav a{font-size:.95rem}
+  .f-col:nth-child(2){grid-column:1 / -1}
+  .f-contact{display:grid!important;gap:14px!important}
+  .f-col .f-contact .f-c-item{margin:0!important;gap:2px}
+  .f-col .f-contact .f-c-item strong{font-size:.9rem}
+  .f-inst{padding:18px!important}
+  .f-inst p{font-size:.78rem;line-height:1.55}
+  .f-bottom{padding:20px var(--gutter) 28px!important;gap:14px!important}
+  .f-bottom-links{display:flex;flex-wrap:wrap;gap:8px 20px!important}
+  .f-bottom-links a{white-space:nowrap}
+}
+
+/* the "Read more" control exists only where the clamp does */
+@media (min-width:681px){ .m-more{display:none!important} }
+
+/* toggle labels (both are text nodes so i18n can translate them) */
+.m-more__close{display:none}
+.m-more[aria-expanded="true"] .m-more__open{display:none}
+.m-more[aria-expanded="true"] .m-more__close{display:inline}
+.m-more[hidden]{display:none!important}
+@media (max-width:680px){
+  .stat-cell:nth-child(-n+2){border-top:0!important}
+}
+
+/* ── second pass: measured spacing fixes ── */
+@media (max-width:680px){
+  /* home · key figures: label sits right under the number */
+  .stat-cell{gap:0!important}
+  .stat-cell .stat-lbl{margin-top:12px;min-height:0}
+  .stat-cell .stat-desc{margin-top:8px}
+
+  /* home · board counters as a two-line ledger */
+  .xpl-feat-meta{display:grid!important;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;row-gap:6px;
+    padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+  .xpl-feat-meta .sep{display:none}
+  .xpl-feat-meta b{margin:0;text-align:right}
+
+  /* home · seam between the ecosystem and the Europe map */
+  .euro-section{padding-top:48px}
+  .euro-fp-stat{padding-left:10px}
+  .euro-fp-stat span{font-size:.5rem;letter-spacing:.04em}
+  /* no scroll-inside-scroll on a phone: the itinerary is shown in full */
+  .euro-list{max-height:none!important;overflow:visible!important}
+
+  /* research */
+  .pillar .pil-name{margin-top:2px!important}
+  .pillar .pil-top{margin-bottom:12px}
+  .activity-tile:last-child:nth-child(odd){grid-column:1 / -1;padding-right:0!important}
+  .activity-block{margin-top:56px!important}
+
+  /* projects · why */
+  .why-cell{gap:10px!important}
+  .why-cell .why-kicker{margin-top:8px!important;padding-top:0!important}
+  .why-name{margin-top:0!important}
+
+  /* partner */
+  .eco-showcase{margin-bottom:40px!important;padding:44px 0!important}
+
+  /* events · figures: the third tile closes the grid full width */
+  .ea-tile:not(.ink):last-child:nth-child(even){grid-column:1 / -1;padding-left:0!important;padding-right:0!important;border-left:0!important}
+  .eco-cta-body.m-clamp{margin-bottom:0!important}
+  .eco-cta .m-more{margin-bottom:22px}
+
+  /* team · researchers: LinkedIn rides next to the photo instead of a footer row */
+  .team-grid.researchers > .team-node{position:relative}
+  .team-grid.researchers .tn-foot{position:absolute;top:18px;right:12px;padding:0!important;border:0!important;margin:0!important}
+  .team-grid.researchers > .team-node:nth-child(even) .tn-foot{right:0}
+  .team-grid.advisors .team-node{padding-left:0!important;padding-right:0!important}
+
+  /* resources · four filters fit one line at 360px+ */
+  .res-seg{gap:2px!important;justify-content:space-between!important}
+  .res-seg__btn{padding:8px 11px!important;font-size:.85rem!important}
+}
+@media (max-width:680px){
+  /* when the filters overflow (longer IT labels, narrow phones) the row fades out at the edge to read as swipeable */
+  .res-seg{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px!important}
+  .res-seg.is-fit{-webkit-mask-image:none;mask-image:none;padding-right:var(--gutter)!important}
+}
+@media (max-width:680px){
+  /* hero figures sit on the same glass as the two cards above, so the field's dots never run through the numbers */
+  .hero-metrics-inner{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    border:0!important;border-radius:var(--rad-lg);overflow:hidden;
+    box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 1px 2px rgba(15,32,64,.04),0 24px 60px -30px rgba(15,32,64,.32)}
+}
+@media (max-width:680px){
+  .wire-track-outer{overflow:hidden;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+}
