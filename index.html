@@ -3326,34 +3326,6 @@ main > section.view > .wrap{padding-top:clamp(30px,3.5vw,52px)}
       </div>
     </section>
 
-    <!-- ════ BMO / DEEP DIVE REPORTS — PRIMARY CONVERSION CTA ════ -->
-    <aside class="res-news fade-up" aria-labelledby="bmo-title">
-      <span class="nb-glow" aria-hidden="true"></span>
-      <svg class="nb-signal" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,122 55,108 110,126 165,84 220,98 275,56 330,74 385,38 440,60 495,24 550,44 600,18"/></svg>
-      
-      <div class="res-news__body">
-        <span class="res-news__tag"><span class="pulse"></span>Blockchain Monthly Overview</span>
-        <h3 id="bmo-title">Receive your monthly<br/><span class="accent">deep dive reports.</span></h3>
-        <p class="lead">Curated insights, research highlights, in-depth analyses and the market figures that frame the Web3 landscape, directly from our researchers at the Politecnico di Milano, every month.</p>
-        <ul>
-          <li>Macro-trends decoded</li>
-          <li>Deep dives &amp; analysis</li>
-          <li>Market figures &amp; monitoring</li>
-          <li>Research highlights</li>
-        </ul>
-      </div>
-      <form class="res-news__form" id="bmoForm" onsubmit="return subscribeBMO(event)" novalidate>
-        <p class="fh">Subscribe: it's monthly, no noise</p>
-        <div class="res-news__row">
-          <label for="bmo-email" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Work email</label>
-          <input type="email" id="bmo-email" class="res-news__input" placeholder="your.name@company.com" autocomplete="email" required />
-          <button type="submit" class="res-news__submit">Subscribe <svg viewBox="0 0 18 9"><line x1="0" y1="4.5" x2="16" y2="4.5"/><polyline points="11,1 16,4.5 11,8"/></svg></button>
-        </div>
-        <p class="res-news__note">By subscribing you agree to receive the WEB3HUB deep dive reports. You can unsubscribe anytime. Already part of the network? <a href="https://www.osservatori.net" target="_blank" rel="noopener">Access on Osservatori.net ↗</a></p>
-        <p class="res-news__ok" id="bmoOk" role="status">✓ Thanks! Your email client will open to confirm your subscription request.</p>
-      </form>
-    </aside>
-
     <!-- ── SECONDARY INSTITUTIONAL CTA — community / partner ── -->
     <div class="res-secondary fade-up">
       
@@ -4481,25 +4453,6 @@ if('requestIdleCallback' in window){
     });
   });
 
-  /* ── BMO / Deep dive reports subscribe ── */
-  window.subscribeBMO=function(e){
-    e.preventDefault();
-    const input=document.getElementById('bmo-email');
-    const ok=document.getElementById('bmoOk');
-    const email=(input.value||'').trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      input.focus();input.setAttribute('aria-invalid','true');
-      input.style.boxShadow='0 0 0 3px rgba(220,80,80,.6)';
-      return false;
-    }
-    input.removeAttribute('aria-invalid');input.style.boxShadow='';
-    const recipients='davide.ghezzi@polimi.it';
-    const subject='[WEB3HUB] Deep dive reports — subscription request';
-    const body=['I would like to receive the WEB3HUB Deep dive reports (Blockchain Monthly Overview).','',`Email: ${email}`,'','---','Sent via WEB3HUB website — Resources'].join('\n');
-    window.location.href=`mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    if(ok)ok.classList.add('show');
-    return false;
-  };
 })();
 </script>
 
