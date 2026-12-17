@@ -751,8 +751,7 @@ main.is-leaving{opacity:0}
 
 /* ── fixes after first visual pass ── */
 .stats-head .h-lg .accent{color:rgba(255,255,255,.5)!important}
-#research{padding-bottom:0}
-#research .bmo-section{padding-bottom:clamp(96px,10vw,150px)}
+#research{padding-bottom:clamp(96px,10vw,150px)}
 .res-news__tag{color:rgba(255,255,255,.6)}
 @media(max-width:680px){
   .wire::before{width:200px;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 82%,rgba(255,255,255,0) 100%)}
